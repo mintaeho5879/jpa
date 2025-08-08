@@ -1,0 +1,34 @@
+constants:
+  file:
+    directory: D:\student\FE\2025-01-be-gallery-jwt-jpa-main
+  jwt:
+    issuer: green502@green.com #발행자 이름
+    claim-key: signedUser
+    secret-key: DaeguGreenArtAcademyClass502MsaClassFightingkkkkkk
+
+    access-token-cookie-name: access-token
+    access-token-cookie-path: / #모든 요청마다 쿠키값 넘어옴
+    access-token-cookie-validity-seconds: 900 #15분 (s) 60 * 15
+    access-token-validity-milliseconds: 900_000 #15분 (ms) 60 * 15 * 1000
+
+    refresh-access-token-cookie-name: access-token
+    refresh-access-token-cookie-path: /api/v1/account/reissue #해당 요청일 때만 쿠키가 넘어옴
+    refresh-access-token-cookie-validity-seconds: 1_296_000 #15일 (s) 60 * 60 * 24 * 15
+    refresh-access-token-validity-milliseconds: 1_296_000_000 #15일 (ms) 60 * 60 * 24 * 15 * 1000
+
+spring:
+  application:
+    name: gallery
+  datasource:
+    url: jdbc:log4jdbc:mariadb://localhost/gallery
+    username: root
+    password: green502
+    driver-class-name: net.sf.log4jdbc.sql.jdbcapi.DriverSpy
+  servlet:
+    multipart:
+      max-file-size: 15MB
+
+mybatis:
+  configuration:
+    map-underscore-to-camel-case: true
+  mapper-locations: mappers/**/*.xml
